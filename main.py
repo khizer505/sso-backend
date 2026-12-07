@@ -10,7 +10,7 @@ from typing import Optional
 from fastapi import Query
 
 # --- Database connection ---
-DATABASE_URL = "postgresql://postgres:admin123@localhost:5432/teacher_allocation"
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:admin123@localhost:5432/teacher_allocation")
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(bind=engine)
 Base = declarative_base()
@@ -708,7 +708,8 @@ import json
 from groq import Groq
 from pydantic import BaseModel
 
-os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY", "")client = Groq()
+os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY", "")
+client = Groq()
 
 class ChatMessage(BaseModel):
     message: str
